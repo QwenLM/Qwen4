@@ -119,6 +119,11 @@ See [the Qwen4 guide](https://unsloth.ai/docs/models/qwen4) for running Qwen4 qu
 See [the Qwen4 guide](https://huggingface.co/blog/litert-community/qwen4-in-litertlm) for running Qwen4 with LiteRT-LM.
 You can also look for models in the `.litertlm` format on the Hugging Face Hub.
 
+#### seppia
+
+[`seppia`](https://github.com/sfumato-ai/seppia) is a single-binary C++20/CUDA inference engine with an OpenAI-compatible server for NVIDIA RTX 30/40/50 and Blackwell GPUs.
+It runs Qwen4-35B-A3B (text & vision) with 1M native context in 23 GiB VRAM using 2-bit SealKV, 0 GiB VRAM hugepage-mapped n-gram tables, and native DFlash2 speculative decoding.
+
 ### Deployment
 
 Qwen4 is supported by multiple inference frameworks for production-level serving.
