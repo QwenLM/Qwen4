@@ -1,5 +1,7 @@
 # Qwen4
 
+English | [Türkçe](README_tr.md)
+
 <div style="text-align: center">
   <p align="center">
     <a href="https://chat.qwen.ai/">💜 Qwen Studio</a> |
