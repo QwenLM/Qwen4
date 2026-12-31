@@ -144,6 +144,19 @@ TokenSpeed can be used to launch a server with an OpenAI-compatible API service.
 
 See TokenSpeed Recipes on [serving Qwen4](https://lightseek.org/tokenspeed/recipes/models#qwen4).
 
+<details>
+<summary>Troubleshooting repeated reasoning in Qwen4-35B-A3B</summary>
+
+If a request reaches its output limit without a final answer, first check whether it produced a tool call. For a text-only request, compare the reasoning token count (when available) with the total generated tokens. A long reasoning trace alone does not establish a loop.
+
+- **Check for repetition.** Replay a bounded synthetic example and look for exact repeats in the current reasoning block. With speculative decoding, count only accepted tokens. A detector limited to 16-token patterns will miss a sentence whose shortest period is 25 tokens.
+- **Test recovery.** If your engine supports ending reasoning separately, try ending only that block on a confirmed loop and allow the model to answer within the remaining budget. Stopping the entire request can leave the answer empty.
+- **Check the answer too.** Repetition can continue after `</think>`. Verify that the answer completes and that intentional repetition, such as a literal copy task, still works.
+
+For sampling settings and the trade-offs of increasing `presence_penalty`, see the [model card](https://huggingface.co/Qwen/Qwen4-35B-A3B#best-practices).
+
+</details>
+
 ### Finetuning
 
 We advise you to use training frameworks, including [Unsloth](https://github.com/unslothai/unsloth), [Swift](https://github.com/modelscope/swift), [Llama-Factory](https://github.com/hiyouga/LLaMA-Factory), to finetune your models with SFT, DPO, GRPO, etc.
